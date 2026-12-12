@@ -48,8 +48,8 @@ async function loadOrders(){let list=await api('/rest/v1/reservations?select=id,
 $('shareSelected').onclick=async()=>{if(!customer)return;const p=products.find(x=>x.id===$('product').value);if(!p){notice('Selecione o produto primeiro.');return}const u=new URL(root);u.searchParams.set('ref',customer.referral_code);u.searchParams.set('product',p.id);u.hash='produto-'+p.id;const msg='Conheça '+p.name+' na Designer Clau!';try{if(navigator.share){await navigator.share({title:'Designer Clau',text:msg,url:u.href});return}await navigator.clipboard.writeText(u.href);notice('Link individual do produto copiado.')}catch(e){if(e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(msg+' '+u.href),'_blank','noopener,noreferrer')}};
 function renderRewardJourney(count,active){
  const box=$('levelSummary');box.replaceChildren();
- const goals=[10,50,100,150,200,250,300,350,400,450,500,550,600];
- const stages=[{name:'Bronze',start:0,end:150},{name:'Prata',start:150,end:300},{name:'Ouro',start:300,end:450},{name:'Diamante',start:450,end:600}];
+ const goals=[10,50,100,200,250,300,350,400,450,500,550,600];
+ const stages=[{name:'Bronze',start:0,end:100},{name:'Prata',start:100,end:300},{name:'Ouro',start:300,end:450},{name:'Diamante',start:450,end:600}];
  const current=stages.find(s=>count<s.end)||stages[stages.length-1];
  const intro=document.createElement('p');intro.className='muted';intro.textContent='Suas indicações são acumulativas. Primeiro presente com apenas 10 indicações válidas!';box.append(intro);
  const title=document.createElement('h3');title.textContent='🏆 '+current.name+' · '+count+' indicações válidas';box.append(title);
