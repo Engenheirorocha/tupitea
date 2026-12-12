@@ -29,9 +29,9 @@
 (function(){
   try{
     const h=new URLSearchParams(location.hash.slice(1));
-    if(h.has('access_token')&&h.has('refresh_token')){
+    if((h.has('access_token')&&h.has('refresh_token'))||new URLSearchParams(location.search).has('code')){
       const target=new URL('conta.html',location.href);
-      target.hash=location.hash;
+      target.hash=location.hash;target.search=location.search;
       location.replace(target.href);
     }
   }catch(e){}
