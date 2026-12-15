@@ -141,7 +141,7 @@ async function loadAffiliateMonitor(){
  const [data,deliveries]=await Promise.all([req('/rest/v1/rpc/dc_admin_google_referrals',{method:'POST',body:'{}'}),req('/rest/v1/rpc/dc_admin_google_rewards',{method:'POST',body:'{}'})]);
  if(!session||session.user?.id!==owner)return;
  const affiliates=data.affiliates||[];const list=$('referralAdmin'),rewards=$('dcRewardList');list.replaceChildren();rewards.replaceChildren();
- addNode(list,'p',data.active?'Total: '+data.total+' indicações válidas · '+affiliates.length+' afiliado(s) cadastrados.':'Nenhuma campanha ativa.');
+ addNode(list,'p','Seguidores da loja: '+data.followers_total);addNode(list,'p',data.active?'Indicações válidas na campanha: '+data.total+' · '+affiliates.length+' afiliado(s) cadastrados.':'Nenhuma campanha ativa.');
  const delivered=new Map(deliveries.map(d=>[d.customer_id+':'+d.goal,d.delivered_at]));
  let pending=0;const wins=[];
  for(const a of affiliates){
