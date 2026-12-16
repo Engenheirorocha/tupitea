@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta name="dc-release" content="20261216-flash03">
-<script id="dcFreshness">(function(){const version='20261216-flash03';let checking=false;async function check(){if(checking||document.hidden||!navigator.onLine)return;checking=true;try{const u=new URL(location.href);u.hash='';u.searchParams.set('_dc_check',String(Date.now()));const response=await fetch(u.href,{cache:'no-store',credentials:'same-origin'});if(!response.ok)return;const html=await response.text();const match=html.match(/<meta name="dc-release" content="([^"]+)"/);if(match&&match[1]!==version){const next=new URL(location.href);if(next.searchParams.get('_dcv')===match[1])return;next.searchParams.set('_dcv',match[1]);location.replace(next.href)}}catch(e){}finally{checking=false}}window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();})();</script>
+<link rel="manifest" href="./dc-app.webmanifest">
+<link rel="icon" href="./dc-app.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./dc-app-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="dc-release" content="20261216-pwa01">
+<script id="dcFreshness">(function(){const version='20261216-pwa01';let checking=false;async function check(){if(checking||document.hidden||!navigator.onLine)return;checking=true;try{const u=new URL(location.href);u.hash='';u.searchParams.set('_dc_check',String(Date.now()));const response=await fetch(u.href,{cache:'no-store',credentials:'same-origin'});if(!response.ok)return;const html=await response.text();const match=html.match(/<meta name="dc-release" content="([^"]+)"/);if(match&&match[1]!==version){const next=new URL(location.href);if(next.searchParams.get('_dcv')===match[1])return;next.searchParams.set('_dcv',match[1]);location.replace(next.href)}}catch(e){}finally{checking=false}}window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7855a2"><meta name="robots" content="index,follow">
 <title>Designer Clau | Móveis e decoração em Unamar</title>
 <meta property="og:type" content="website">
@@ -153,4 +157,4 @@ function label(){toggle.textContent=optOut?'Permitir estatísticas de navegaçã
 toggle.addEventListener('click',()=>{optOut=!optOut;try{localStorage.setItem(pref,optOut?'1':'0');if(optOut)localStorage.removeItem(identity)}catch{}if(optOut){queue.clear();sent.clear();visitor=null;day=''}else{lastInput=Date.now();flush()}label()});label();
 window.addEventListener('storage',e=>{if(e.key===pref){optOut=e.newValue==='1';if(optOut){queue.clear();sent.clear();visitor=null;day=''}label()}});
 setInterval(flush,15000);flush();
-})();</script></body></html>
+})();</script><script id="dcPwaRegistration">if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./dc-app-sw.js',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('Designer Clau: instalação indisponível',e)})},{once:true})}</script></body></html>
