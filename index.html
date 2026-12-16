@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta name="dc-release" content="20261215-analytics01">
-<script id="dcFreshness">(function(){const version='20261215-analytics01';let checking=false;async function check(){if(checking||document.hidden||!navigator.onLine)return;checking=true;try{const u=new URL(location.href);u.hash='';const response=await fetch(u.href,{cache:'no-store',credentials:'same-origin'});if(!response.ok)return;const html=await response.text();const match=html.match(/<meta name="dc-release" content="([^"]+)"/);if(match&&match[1]!==version){const key='dc-reload-'+match[1];if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');const next=new URL(location.href);next.searchParams.set('_dcv',match[1]);location.replace(next.href)}}catch(e){}finally{checking=false}}window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});})();</script>
+<meta name="dc-release" content="20261215-analytics02">
+<script id="dcFreshness">(function(){const version='20261215-analytics02';let checking=false;async function check(){if(checking||document.hidden||!navigator.onLine)return;checking=true;try{const u=new URL(location.href);u.hash='';const response=await fetch(u.href,{cache:'no-store',credentials:'same-origin'});if(!response.ok)return;const html=await response.text();const match=html.match(/<meta name="dc-release" content="([^"]+)"/);if(match&&match[1]!==version){const key='dc-reload-'+match[1];if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');const next=new URL(location.href);next.searchParams.set('_dcv',match[1]);location.replace(next.href)}}catch(e){}finally{checking=false}}window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7855a2"><meta name="robots" content="index,follow">
 <title>Designer Clau | Móveis e decoração em Unamar</title>
 <meta property="og:type" content="website">
@@ -112,7 +112,7 @@ function markVisible(){if(!enabled())return;getVisitor();for(const el of views){
 async function flush(){if(!enabled()||busy||Date.now()-lastInput>120000||Date.now()-lastSend<2500)return;const id=getVisitor();markVisible();const batch=[...queue.entries()].slice(0,30),current=Date.now()-lastAction<30000?activity:views.size?'view':'browse';busy=true;lastSend=Date.now();try{const r=await fetch(dcBase+'/rest/v1/rpc/dc_record_activity',{method:'POST',headers:{apikey:dcKey,'Content-Type':'application/json'},body:JSON.stringify({p_visitor:id,p_activity:current,p_events:batch.map(x=>x[1])}),keepalive:true});if(r.ok&&id===visitor){for(const [k] of batch){queue.delete(k);sent.add(k)}}}catch{}finally{busy=false}}
 function input(){const inactive=Date.now()-lastInput>30000;lastInput=Date.now();if(inactive)flush()}
 for(const n of ['pointerdown','touchstart','keydown','scroll'])window.addEventListener(n,input,{passive:true});
-const seen=new WeakSet(),observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){views.add(e.target);if(enabled())event(e.target.closest('.product').id.slice(8),'view')}else views.delete(e.target)}},{threshold:0.5});
+const seen=new WeakSet(),observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&e.intersectionRatio>=0.5){views.add(e.target);if(enabled())event(e.target.closest('.product').id.slice(8),'view')}else views.delete(e.target)}},{threshold:0.5});
 const grid=document.getElementById('products');
 function observe(){grid.querySelectorAll('.product[id^="produto-"] .photo').forEach(el=>{if(!seen.has(el)){seen.add(el);observer.observe(el)}});for(const el of views)if(!el.isConnected)views.delete(el)}
 new MutationObserver(observe).observe(grid,{childList:true,subtree:true});observe();
